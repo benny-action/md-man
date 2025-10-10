@@ -21,9 +21,19 @@ impl MdParser {
         let reader = BufReader::new(file);
     }
 
+    pub fn get_user_input(&self) -> Result<String, Box<dyn std::error::Error>> {
+        let mut input = String::new();
+        io::stdin().read_line(&mut input)?;
+        Ok(input.trim().to_lowercase())
+    }
+
+    pub fn clear_screen(&self) {
+        print!("\x1B[2J\x1B[1;1H");
+        io::stdout().flush().unwrap();
+    }
+
     //TODO: funtions to add
     // - Document Flags: Save and Edit
-    // - Get user input/ Clear screen
     // - Wrap text
     // - Display Flags
     // - Show instructions
