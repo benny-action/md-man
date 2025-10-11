@@ -1,27 +1,32 @@
-use regex::Regex;
-use std::fs::File;
-use std::io::{self, BufReader, Read, Write};
+use std::error::Error;
+use std::fs::{self};
+use std::io::{self, Write};
 
 #[derive(Debug)]
 pub struct MdParser {
-    section_regex: Regex,
+    markdown: String,
 }
 
-// TODO: replace the sentencer xml parsing fn, to work with md
-
 impl MdParser {
-    pub fn new() -> Result<Self, Box<dyn std::error::Error>> {
-        let section_regex = Regex::new(r"[]")?; //FIXME: add regex for section ended by two spaces.
+    pub fn new() -> Result<Self, Box<dyn Error>> {
+        let markdown: String = fs::read_to_string("doc.md").expect("failed to read file"); //FIXME: arg path
 
-        Ok(MdParser { section_regex })
+        Ok(MdParser { markdown })
     }
 
-    pub fn parse_file(&self, file_path: &str) -> Result<Vec<String>, Box<dyn , std::error::Error>> {
-        let file = File::open(file_path)?;
-        let reader = BufReader::new(file);
+    pub fn convert_to_vec(&self) -> Vec<&str> {
+        let markdown = "dsjk";
+
+        let sections: Vec<&str> = markdown
+            .split("\n\n")
+            .map(|s| s.trim())
+            .filter(|s| !s.is_empty())
+            .collect();
+
+        return sections;
     }
 
-    pub fn get_user_input(&self) -> Result<String, Box<dyn std::error::Error>> {
+    pub fn get_user_input(&self) -> Result<String, Box<dyn Error>> {
         let mut input = String::new();
         io::stdin().read_line(&mut input)?;
         Ok(input.trim().to_lowercase())
@@ -40,7 +45,7 @@ impl MdParser {
     // - "Interactive" Mode...
 }
 
-fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().collect();
 
     if args.len() != 2 {
@@ -49,9 +54,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         std::process::exit(1);
     }
 
-    let file_path = args[1];
-    let parser = //FIXME: md parser to go here
+    println!("Parsing MD file: "); //file path); 
+    println!("Please wait... \n");
 
-    println!("Parsing MD file: {}", file_path);
-    println!("Please wait... \n")
+    Ok(())
 }
